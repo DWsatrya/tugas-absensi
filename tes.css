@@ -1,0 +1,140 @@
+ body {
+  background-image: url('https://smkn1sukawati.sch.id/wp-content/uploads/2024/02/425996025_3252541441716822_1155328759207391667_n-1.jpg');
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  animation: bodyFadeIn 1s ease-in-out;
+  /* Hapus background-repeat, background-size, dst jika sudah diatur di background-image */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+body::before {
+  content: "";
+  position: fixed; /* Ganti absolute ke fixed agar overlay selalu menutupi seluruh layar */
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6); /* Jangan pakai background-image di sini */
+  z-index: -1;
+}
+
+    .container {
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      width: 350px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: containerFadeUp 1s ease-out forwards;
+    }
+
+    h2 {
+      margin: 10px 0 25px;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    /* Pilih Role (Card Style) */
+    .role-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .role-card {
+      background: #ffffff;
+      color: #333;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .role-card img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .role-card:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ffcc00, #ff9900);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(255, 204, 0, 0.6);
+    }
+
+    /* Login box */
+    .login-box {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeInUp 0.8s ease-in-out;
+    }
+
+    .login-box img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+    }
+
+    .login-box input, .login-box textarea {
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+
+    .login-box button {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #ffcc00;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .login-box button:hover {
+      background: #ffb300;
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      background: #e74c3c;
+      color: #000000;
+    }
+    .back-btn:hover {
+      background: #c0392b;
+    }
+
+    /* Animasi */
+    @keyframes bodyFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes containerFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }

@@ -1,0 +1,131 @@
+/* ===== FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* ===== ANIMASI ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background-image: url('https://smkn1sukawati.sch.id/wp-content/uploads/2024/02/425996025_3252541441716822_1155328759207391667_n-1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    animation: fadeIn 1s ease;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+    animation: fadeIn 1.5s ease;
+}
+
+/* ===== FORM BOX ===== */
+.form-box {
+    display: block;
+    width: 95%;
+    max-width: 1000px;
+    background: rgba(255,255,255,0.97);
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+    border-left: 6px solid #f7c400;
+    animation: fadeIn 0.6s ease, slideUp 0.6s ease;
+    overflow-x: auto; /* tambah scroll jika layar kecil */
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    padding: 8px 15px;
+    background: #f7c400;
+    color: white;
+    border-radius: 8px;
+    display: inline-block;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: 0.25s ease;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #dbaa00;
+    transform: translateX(-4px);
+}
+
+/* ===== TABLE RESPONSIVE ===== */
+.form-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 600px; /* agar tetap rapih saat scroll */
+    animation: fadeIn 0.7s ease;
+}
+
+.form-box th, .form-box td {
+    padding: 12px 10px;
+    text-align: left;
+    border: 1px solid #eee;
+}
+
+.form-box th {
+    background: #f7c400;
+    font-weight: 600;
+}
+
+/* ===== MEDIA QUERY ===== */
+@media screen and (max-width: 768px) {
+    .form-box table {
+        font-size: 14px;
+        min-width: 500px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .form-box table {
+        font-size: 12px;
+        min-width: 400px;
+    }
+    .form-box th, .form-box td {
+        padding: 8px 6px;
+    }
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout {
+    margin-top: 20px;
+    color: #777;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logout:hover {
+    color: red;
+    transform: scale(1.1);
+}

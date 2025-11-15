@@ -1,0 +1,126 @@
+/* === GLOBAL STYLE === */
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    color: #444;
+    font-family: 'Poppins', sans-serif;
+
+   
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb') 
+        no-repeat center center fixed;
+    background-size: cover;
+
+}
+
+/* Container utama */
+.content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* Animasi fadeIn */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* === HEADER === */
+header {
+    background: rgba(255,255,255,0.9); /* transparan agar background gambar tetap terlihat */
+    padding: 20px 10px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+header:hover {
+    transform: scale(1.02);
+}
+
+header h1.judul,
+header h3.deskripsi {
+    text-align: center;
+    margin: 5px 0;
+}
+
+/* === MENU === */
+.menu {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+div.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;              /* agar rapi */
+    flex-wrap: wrap;            /* supaya responsif */
+    justify-content: center;
+}
+
+div.menu ul li {
+    margin: 5px 0;
+}
+
+div.menu ul li a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out;
+}
+
+div.menu ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transform: translateY(-3px);
+}
+
+/* === BADAN === */
+div.badan {
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease;
+}
+
+div.halaman {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 18px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .content {
+        width: 95%;
+    }
+
+    header h1.judul {
+        font-size: 22px;
+    }
+
+    div.menu ul {
+        flex-direction: column;
+    }
+
+    div.menu ul li a {
+        text-align: center;
+        padding: 15px;
+    }
+}
